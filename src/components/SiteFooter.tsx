@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
+import { POLICIES } from "./PolicyPage";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
@@ -51,6 +52,16 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-[rgba(200,162,74,0.10)]">
+        <nav
+          aria-label="Policies"
+          className="wrap pt-6 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 text-xs text-[var(--color-smoke)] font-sans"
+        >
+          {POLICIES.map((p) => (
+            <Link key={p.href} className="hover:text-[var(--color-gold-light)]" href={p.href}>
+              {p.label}
+            </Link>
+          ))}
+        </nav>
         <div className="wrap py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[var(--color-smoke)] font-sans">
           <p>© {year} Quantum Shamanic Reiki. All rights reserved.</p>
           <p className="font-display tracking-[0.24em] uppercase text-[0.65rem]">QSR</p>
